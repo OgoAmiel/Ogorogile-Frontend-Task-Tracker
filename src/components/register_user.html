@@ -1,0 +1,108 @@
+  <div class="register-page-root">
+    <div class="register-box">
+      <div class="register-header mb-4">
+        <h2 class="mb-2">Create your account</h2>
+        <p class="text-muted mb-0">Register to start tracking your tasks and stay organized.</p>
+      </div>
+
+      <div v-if="successMessage" class="alert alert-success" role="alert">
+        {{ successMessage }}
+      </div>
+
+      <div v-if="errorMsg" class="alert alert-danger" role="alert">
+        {{ errorMsg }}
+      </div>
+
+      <form @submit.prevent="handleRegister" novalidate>
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="username">Username</label>
+            <input
+              id="username"
+              type="text"
+              class="form-control"
+              :class="{ 'is-invalid': fieldErrors.username }"
+              v-model.trim="form.username"
+              @input="clearError('username')"
+              autocomplete="username"
+            />
+            <div class="invalid-feedback" v-if="fieldErrors.username">{{ fieldErrors.username }}</div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              class="form-control"
+              :class="{ 'is-invalid': fieldErrors.email }"
+              v-model.trim="form.email"
+              @input="clearError('email')"
+              autocomplete="email"
+            />
+            <div class="invalid-feedback" v-if="fieldErrors.email">{{ fieldErrors.email }}</div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="firstName">First name</label>
+            <input
+              id="firstName"
+              type="text"
+              class="form-control"
+              v-model.trim="form.first_name"
+              autocomplete="given-name"
+            />
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="lastName">Last name</label>
+            <input
+              id="lastName"
+              type="text"
+              class="form-control"
+              v-model.trim="form.last_name"
+              autocomplete="family-name"
+            />
+          </div>
+
+          <div class="col-12">
+            <label class="form-label" for="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              class="form-control"
+              :class="{ 'is-invalid': fieldErrors.password }"
+              v-model="form.password"
+              @input="clearError('password')"
+              autocomplete="new-password"
+            />
+            <div class="invalid-feedback" v-if="fieldErrors.password">{{ fieldErrors.password }}</div>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label" for="confirmPassword">Confirm password</label>
+            <input
+              id="confirmPassword"
+              type="password"
+              class="form-control"
+              :class="{ 'is-invalid': fieldErrors.confirm_password }"
+              v-model="form.confirm_password"
+              @input="clearError('confirm_password')"
+              autocomplete="new-password"
+            />
+            <div class="invalid-feedback" v-if="fieldErrors.confirm_password">{{ fieldErrors.confirm_password }}</div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mt-4" :disabled="loading">
+          <span v-if="loading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          <span v-else>Register</span>
+        </button>
+      </form>
+
+      <div class="text-center mt-3">
+        Already have an account?
+        <a href="#" @click.prevent="emitShowLogin">Sign in</a>
+      </div>\
+    </div>
+  </div>
